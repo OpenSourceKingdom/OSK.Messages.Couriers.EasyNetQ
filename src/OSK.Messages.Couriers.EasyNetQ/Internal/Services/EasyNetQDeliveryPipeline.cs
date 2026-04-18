@@ -32,7 +32,7 @@ internal partial class EasyNetQDeliveryPipeline<TMessage>(string subscriberId, A
     {
         if (_subscription != null)
         {
-            return Task.CompletedTask;
+            return;
         }
 
         try
@@ -47,9 +47,11 @@ internal partial class EasyNetQDeliveryPipeline<TMessage>(string subscriberId, A
                     }
                     catch (OperationCanceledException)
                     {
+                        LogPipelineMessageProcessingCancelledOperation(logger, typeof(TMessage).FullName);
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
+                        LogPipelineMessageProcessingException(logger, typeof(TMessage).FullName, ex);
                     }
                 }, configurator);
         }
@@ -57,8 +59,6 @@ internal partial class EasyNetQDeliveryPipeline<TMessage>(string subscriberId, A
         {
             LogPipelineStartupError(logger, typeof(TMessage).FullName, ex);
         }
-
-        return Task.CompletedTask;
     }
 
     public Task StopAsync(CancellationToken cancellationToken = default)
@@ -95,6 +95,12 @@ internal partial class EasyNetQDeliveryPipeline<TMessage>(string subscriberId, A
 
     [LoggerMessage(eventId: 2, level: LogLevel.Error, "There was an error stopping the EasyNetQPipeline for message type '{messageTypeName}'.")]
     private static partial void LogPipelineStopError(ILogger logger, string messageTypeName, Exception ex);
+
+    [LoggerMessage(eventId: 3, level: LogLevel.Information, "The operation to process the message type '{messageTypeName}' was cancelled.")]
+    private static partial void LogPipelineMessageProcessingCancelledOperation(ILogger logger, string messageTypeName);
+
+    [LoggerMessage(eventId: 4, level: LogLevel.Error, "There was an error processing the message type '{messageTypeName}'.")]
+    private static partial void LogPipelineMessageProcessingException(ILogger logger, string messageTypeName, Exception ex);
 
     #endregion
 }
