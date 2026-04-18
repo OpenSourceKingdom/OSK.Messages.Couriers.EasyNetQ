@@ -18,11 +18,11 @@ internal class EasyNetQPipelineFactory(Action<ISubscriptionConfiguration> defaul
         var pipelineType = typeof(EasyNetQDeliveryPipeline<>).MakeGenericType(details.MessageType);
         var subscriberId = namingStrategy.GetPipelineName(details);
 
-        var configurator = typedConfigurators.TryGetValue(details.MessageType, out var typedConfigurator)
-            ? typedConfigurator
-            : defaultConfigurator;
+        IEnumerable<Action<ISubscriptionConfiguration>> configurators = typedConfigurators.TryGetValue(details.MessageType, out var typedConfigurator)
+            ? [ defaultConfigurator, typedConfigurator ]
+            : [ defaultConfigurator ];
 
-        return (IMessageDeliveryPipeline)ActivatorUtilities.CreateInstance(services, pipelineType, [subscriberId, configurator]);
+        return (IMessageDeliveryPipeline)ActivatorUtilities.CreateInstance(services, pipelineType, subscriberId, configurators);
     }
 
     #endregion

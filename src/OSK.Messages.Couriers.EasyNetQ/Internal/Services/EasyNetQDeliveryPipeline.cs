@@ -5,14 +5,14 @@ using OSK.Messages.Abstractions;
 using OSK.Messages.Couriers.EasyNetQ.Models;
 using OSK.Messages.Messaging.Ports;
 using System;
-using System.Runtime;
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using IMessage = OSK.Messages.Abstractions.IMessage;
 
 namespace OSK.Messages.Couriers.EasyNetQ.Internal.Services;
 
-internal partial class EasyNetQDeliveryPipeline<TMessage>(string subscriberId, Action<ISubscriptionConfiguration> configurator, IBus bus, IMessageCenter messageCenter,
+internal partial class EasyNetQDeliveryPipeline<TMessage>(string subscriberId, IEnumerable<Action<ISubscriptionConfiguration>> configurators, IBus bus, IMessageCenter messageCenter,
     ILogger<EasyNetQDeliveryPipeline<TMessage>> logger) : IMessageDeliveryPipeline
     where TMessage : IMessage
 {
@@ -52,8 +52,10 @@ internal partial class EasyNetQDeliveryPipeline<TMessage>(string subscriberId, A
                     catch (Exception ex)
                     {
                         LogPipelineMessageProcessingException(logger, typeof(TMessage).FullName, ex);
+
+                        // Better implement retry policy here instead of just swallowing the exception and losing the message
                     }
-                }, configurator);
+                }, BuildConfigurator(configurators));
         }
         catch (Exception ex)
         {
@@ -85,6 +87,19 @@ internal partial class EasyNetQDeliveryPipeline<TMessage>(string subscriberId, A
         _subscription?.Dispose();
         _subscription = null;
     }
+
+    #endregion
+
+    #region Helpers
+
+    private Action<ISubscriptionConfiguration> BuildConfigurator(IEnumerable<Action<ISubscriptionConfiguration>> subscriptionConfigurators)
+        => cfg =>
+        {
+            foreach (var configure in subscriptionConfigurators)
+            {
+                configure?.Invoke(cfg);
+            }
+        };
 
     #endregion
 
