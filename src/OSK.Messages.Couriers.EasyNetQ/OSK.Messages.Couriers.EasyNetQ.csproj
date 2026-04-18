@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>netstandard2.1</TargetFramework>
+		<Nullable>enable</Nullable>
+		<LangVersion>12</LangVersion>
+		
+		<RepositoryUrl>https://github.com/OpenSourceKingdom/OSK.Messaging.Couriers.EasyNetQ</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<NoWarn>CS1591</NoWarn>
+		<Authors>BlankDev117</Authors>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<Description>Provides a messaging system courier integration for local, on-device, message systems through the use of EasyNetQ - a RabbitMQ API</Description>
+		<PackageTags>OpenSourceKingdom, OpenSource, messaging, event, bus, delivery, message, courier, dispatch, rabbitmq, rabbit, easy, net, q, distributed</PackageTags>
+		<Title>OSK.Inputs</Title>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="EasyNetQ" Version="8.1.2" />
+		<PackageReference Include="OSK.Messages.Messaging" Version="0.1.1" />
+	</ItemGroup>
+</Project>
