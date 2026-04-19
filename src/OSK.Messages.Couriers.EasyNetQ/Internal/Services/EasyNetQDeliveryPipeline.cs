@@ -3,7 +3,6 @@ using EasyNetQ;
 using Microsoft.Extensions.Logging;
 using OSK.Messages.Abstractions;
 using OSK.Messages.Couriers.EasyNetQ.Models;
-using OSK.Messages.Messaging.Ports;
 using System;
 using System.Collections.Generic;
 using System.Threading;

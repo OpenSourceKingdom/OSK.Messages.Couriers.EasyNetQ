@@ -1,7 +1,8 @@
 ﻿using EasyNetQ;
 using OSK.Hexagonal.MetaData;
-using OSK.Messages.Messaging.Naming;
+using OSK.Messages.Abstractions;
 using System;
+using IMessage = OSK.Messages.Abstractions.IMessage;
 
 namespace OSK.Messages.Couriers.EasyNetQ.Ports;
 

@@ -1,11 +1,11 @@
 ﻿using EasyNetQ;
 using Microsoft.Extensions.DependencyInjection;
+using OSK.Messages.Abstractions;
+using OSK.Messages.Abstractions.Naming.TypeName;
 using OSK.Messages.Couriers.EasyNetQ.Ports;
-using OSK.Messages.Messaging.Naming;
-using OSK.Messages.Messaging.Naming.TypeName;
-using OSK.Messages.Messaging.Ports;
 using System;
 using System.Collections.Generic;
+using IMessage = OSK.Messages.Abstractions.IMessage;
 
 namespace OSK.Messages.Couriers.EasyNetQ.Internal.Services;
 

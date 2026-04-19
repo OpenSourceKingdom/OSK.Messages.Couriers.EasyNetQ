@@ -1,9 +1,9 @@
 ﻿using EasyNetQ;
 using Microsoft.Extensions.DependencyInjection;
+using OSK.Messages.Abstractions;
 using OSK.Messages.Couriers.EasyNetQ.Internal.Services;
 using OSK.Messages.Couriers.EasyNetQ.Models;
 using OSK.Messages.Couriers.EasyNetQ.Ports;
-using OSK.Messages.Messaging;
 using System;
 
 namespace OSK.Messages.Couriers.EasyNetQ;
