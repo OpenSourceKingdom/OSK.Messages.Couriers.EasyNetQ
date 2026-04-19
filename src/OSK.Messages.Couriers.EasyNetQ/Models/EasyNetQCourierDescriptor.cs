@@ -1,6 +1,5 @@
 ﻿using OSK.Messages.Abstractions;
 using System;
-using OSK.Messages.Messaging.Models;
 using OSK.Messages.Couriers.EasyNetQ.Ports;
 
 namespace OSK.Messages.Couriers.EasyNetQ.Models;
