@@ -23,6 +23,6 @@
 
 	<ItemGroup>
 		<PackageReference Include="EasyNetQ" Version="8.1.2" />
-		<PackageReference Include="OSK.Messages.Abstractions" Version="0.2.0" />
+		<PackageReference Include="OSK.Messages.Abstractions" Version="0.3.0" />
 	</ItemGroup>
 </Project>
